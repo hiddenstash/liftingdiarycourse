@@ -8,10 +8,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 npm run dev      # Start development server at http://localhost:3000
 npm run build    # Production build
 npm run lint     # Run ESLint
+npm test         # Run Vitest in watch mode
+npm run test:run # Run Vitest once (CI)
 
 npx prisma migrate dev   # Run pending migrations and regenerate client
 npx prisma studio        # Open Prisma Studio (DB GUI)
-npx prisma generate      # Regenerate Prisma client after schema changes
+npx prisma generate      # Regenerate Prisma client after schema changes (required before running tests in a fresh clone)
 ```
 
 ## Architecture
@@ -57,6 +59,13 @@ NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
 CLERK_SECRET_KEY=
 DATABASE_URL=                         # e.g. file:./dev.db
 ```
+
+### Testing
+
+- **Vitest** with `@testing-library/react` and jsdom
+- Test files co-located next to source: `*.test.ts` (server/node) and `*.test.tsx` (components/jsdom)
+- Mocking pattern: `vi.mock("@clerk/nextjs/server", ...)`, `vi.mock("@/lib/db", ...)`, `vi.mock("next/cache", ...)`
+- `vitest.config.ts` includes a resolve alias for `@/app/generated/prisma` pointing to the generated client
 
 ### Path Aliases
 
