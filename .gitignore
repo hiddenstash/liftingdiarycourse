@@ -44,3 +44,9 @@ next-env.d.ts
 
 # Claude temp files
 tmpclaude-*
+
+# Visual Studio
+.vs/
+
+# Local database
+dev.db
